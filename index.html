@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SignalIQ — Smart Traffic Optimizer</title>
+    <meta name="description" content="Adaptive traffic signal simulation using Greedy + DP algorithms" />
+    <link rel="icon" href="assets/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+  </head>
+  <body data-page="dashboard">
+    <!-- Toast container -->
+    <div id="toast-container" aria-live="polite"></div>
+
+    <!-- Scroll to top -->
+    <button id="scroll-top" aria-label="Scroll to top">
+      <i class="fa-solid fa-chevron-up"></i>
+    </button>
+
+    <header class="top-nav">
+      <div class="container nav-shell">
+        <a class="brand" href="index.html"><i class="fa-solid fa-traffic-light"></i> SignalIQ — Smart Traffic Optimizer</a>
+        <nav class="nav-links">
+          <a class="active" href="index.html">Dashboard</a>
+          <a href="analytics.html">Analytics</a>
+          <a href="about.html">About</a>
+        </nav>
+        <div class="nav-tools">
+          <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme"></button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <h1 class="section-title">Adaptive Signal Command Center</h1>
+      <p class="section-sub">Real-time optimization across 12 intersections using Greedy scheduling with Dynamic Programming-backed cycle planning.</p>
+
+      <section class="kpi-grid">
+        <article class="kpi-card card">
+          <span>Total Vehicles Waiting</span>
+          <strong id="kpi-waiting">0</strong>
+          <i class="kpi-icon fa-solid fa-car"></i>
+        </article>
+        <article class="kpi-card card">
+          <span>Simulation Cycles</span>
+          <strong id="kpi-cycle">0</strong>
+          <i class="kpi-icon fa-solid fa-rotate"></i>
+        </article>
+        <article class="kpi-card card">
+          <span>Total Vehicles Cleared</span>
+          <strong id="kpi-cleared">0</strong>
+          <i class="kpi-icon fa-solid fa-circle-check"></i>
+        </article>
+        <article class="kpi-card card">
+          <span>Avg. Wait Time Saved</span>
+          <strong><span id="kpi-saved">0</span>s</strong>
+          <i class="kpi-icon fa-solid fa-clock"></i>
+        </article>
+      </section>
+
+      <section class="control-panel card">
+        <!-- System status bar -->
+        <div class="sys-status-bar">
+          <div class="live-pulse inactive" id="live-pulse">
+            <span class="dot"></span>
+            <span id="pulse-label">System Idle</span>
+          </div>
+          <div style="display:flex;gap:0.8rem;flex-wrap:wrap;">
+            <span class="tool-pill">Mode: <strong id="active-mode">Afternoon</strong></span>
+            <span class="tool-pill">Simulation: <strong id="sim-status">Idle</strong></span>
+            <span class="tool-pill" id="live-clock">00:00:00</span>
+            <div class="tool-pill"><strong id="traffic-badge">OFF-PEAK</strong></div>
+          </div>
+        </div>
+
+        <div class="control-main">
+          <button class="btn" id="start-btn" type="button" title="Start the greedy optimization simulation">
+            <i class="fa-solid fa-play"></i> Start Simulation
+          </button>
+          <button class="btn alt" id="pause-btn" type="button" title="Pause/Resume the simulation">
+            <i class="fa-solid fa-pause"></i> Pause
+          </button>
+          <button class="btn alt" id="reset-btn" type="button" title="Reset all roads to initial state">
+            <i class="fa-solid fa-rotate"></i> Reset
+          </button>
+          <button class="btn warn" id="randomize-btn" type="button" title="Generate random vehicle counts for all roads">
+            <i class="fa-solid fa-shuffle"></i> Randomize
+          </button>
+          <div style="flex:1;"></div>
+          <button class="btn danger" id="emergency-btn" type="button" title="Trigger emergency vehicle preemption on a random road">
+            <i class="fa-solid fa-truck-medical"></i> Emergency
+          </button>
+        </div>
+
+        <div class="control-secondary">
+          <div class="speed-wrap">
+            <label for="speed-slider">Simulation Speed</label>
+            <input class="speed" id="speed-slider" type="range" min="1" max="10" step="1" value="1" />
+            <strong id="speed-value">1x</strong>
+          </div>
+
+          <div class="speed-wrap">
+            <label for="mode-selector">Mode</label>
+            <select id="mode-selector" class="select" title="Traffic profile by time-of-day: Morning/Evening are heavier, Night is lighter.">
+              <option>Morning Peak</option>
+              <option>Afternoon</option>
+              <option>Evening Peak</option>
+              <option>Night</option>
+              <option>Custom</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <p class="section-sub" style="margin-top:-0.4rem; font-size:0.8rem;">
+        <i class="fa-solid fa-circle-info" style="color:var(--info);margin-right:0.3rem;"></i>
+        Press <strong>Start Simulation</strong> to begin. Use <strong>Randomize Traffic</strong> to test different scenarios. <strong>Emergency Mode</strong> simulates ambulance preemption.
+      </p>
+
+      <section class="board-layout">
+        <div class="roads-grid" id="roads-grid"></div>
+
+        <aside class="side-panel">
+          <section class="panel card">
+            <h3><i class="fa-solid fa-terminal" style="color:var(--info);font-size:0.85rem;"></i> Greedy Decision Log</h3>
+            <ul id="algorithm-log"></ul>
+          </section>
+
+          <section class="panel card">
+            <h3><i class="fa-solid fa-chart-column" style="color:var(--primary);font-size:0.85rem;"></i> Before vs After (Wait)</h3>
+            <table class="compare-table">
+              <tbody id="comparison-body">
+                <tr><td>Fixed Timer (30s each)</td><td>0</td></tr>
+                <tr><td>Greedy Optimizer</td><td>0</td></tr>
+                <tr class="improved"><td>Improvement</td><td>0%</td></tr>
+              </tbody>
+            </table>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <footer>
+      <div style="margin-bottom:0.5rem;">
+        <i class="fa-solid fa-traffic-light" style="color:var(--primary);"></i>
+        <strong>SignalIQ</strong> — Smart Traffic Signal Optimizer
+      </div>
+      <div style="font-size:0.78rem;">
+        CCC Algorithm Project · Greedy + DP · April 2026 ·
+        <a href="about.html" style="color:var(--primary);">About & Algorithm</a>
+      </div>
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SignalIQ Analytics</title>
+    <link rel="icon" href="assets/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="stylesheet" href="css/analytics.css" />
+  </head>
+  <body data-page="analytics">
+    <header class="top-nav">
+      <div class="container nav-shell">
+        <a class="brand" href="index.html"><i class="fa-solid fa-traffic-light"></i> SignalIQ — Smart Traffic Optimizer</a>
+        <nav class="nav-links">
+          <a href="index.html">Dashboard</a>
+          <a class="active" href="analytics.html">Analytics</a>
+          <a href="about.html">About</a>
+        </nav>
+        <div class="nav-tools">
+          <div class="tool-pill" id="live-clock">00:00:00</div>
+          <button id="theme-toggle" class="icon-btn" type="button"></button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container analytics-layout">
+      <h1 class="section-title">Simulation Analytics</h1>
+      <p class="section-sub">Live performance telemetry proving greedy optimization against a fixed-time baseline.</p>
+
+      <section class="summary-grid">
+        <article class="summary-card card"><span>Busiest Road</span><strong id="stat-busiest">-</strong></article>
+        <article class="summary-card card"><span>Most Improved Road</span><strong id="stat-improved">-</strong></article>
+        <article class="summary-card card"><span>Total Simulation Time</span><strong id="stat-duration">0 cycles</strong></article>
+        <article class="summary-card card"><span>Total Vehicles Processed</span><strong id="stat-processed">0 vehicles</strong></article>
+        <article class="summary-card card"><span>Peak Congestion Moment</span><strong id="stat-peak">0 vehicles</strong></article>
+      </section>
+
+      <section class="chart-grid">
+        <article class="chart-card card">
+          <h3>Vehicle Count Per Road</h3>
+          <div class="chart-wrap"><canvas id="vehicles-per-road-chart"></canvas></div>
+        </article>
+
+        <article class="chart-card card">
+          <h3>Vehicles Cleared Over Time</h3>
+          <div class="chart-wrap"><canvas id="cleared-over-time-chart"></canvas></div>
+        </article>
+
+        <article class="chart-card card">
+          <h3>Green Time Distribution</h3>
+          <div class="chart-wrap"><canvas id="green-distribution-chart"></canvas></div>
+        </article>
+
+        <article class="chart-card card">
+          <h3>Greedy vs Fixed Cumulative Wait</h3>
+          <div class="chart-wrap"><canvas id="comparison-chart"></canvas></div>
+        </article>
+      </section>
+
+      <section class="heatmap-card card">
+        <h3>Traffic Intensity Heatmap (12 Roads × 24 Hours)</h3>
+        <div id="traffic-heatmap"></div>
+      </section>
+
+      <section class="history-card card">
+        <div class="history-head">
+          <h3>Simulation History (Last 10 Runs)</h3>
+          <button id="export-csv-btn" type="button" class="btn alt"><i class="fa-solid fa-file-arrow-down"></i> Export CSV</button>
+        </div>
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>Started At</th>
+              <th>Mode</th>
+              <th>Cycles</th>
+              <th>Cleared</th>
+              <th>Avg Saved</th>
+              <th>Busiest Road</th>
+            </tr>
+          </thead>
+          <tbody id="history-body"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer>SignalIQ analytics dashboard · Live from localStorage</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

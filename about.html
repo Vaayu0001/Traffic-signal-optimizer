@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About SignalIQ</title>
+    <link rel="icon" href="assets/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      .about-grid { display: grid; gap: 1.1rem; margin-top: 1rem; padding-bottom: 3rem; }
+      .about-card { padding: 1.3rem 1.4rem; }
+      .about-card h2 { margin-top: 0; font-size: 1.1rem; color: var(--text-primary); }
+
+      /* Timeline — vertical on mobile, horizontal on desktop */
+      .timeline {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 0.8rem;
+        margin-top: 1rem;
+      }
+
+      .step {
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-border);
+        border-radius: var(--radius-md);
+        padding: 1rem;
+        position: relative;
+      }
+
+      .step strong {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-size: 0.9rem;
+        color: var(--primary);
+        margin-bottom: 0.4rem;
+      }
+
+      .step p { margin: 0; font-size: 0.83rem; color: var(--text-muted); line-height: 1.5; }
+
+      /* Step numbers */
+      .step::before {
+        content: attr(data-step);
+        position: absolute;
+        top: -10px;
+        left: 1rem;
+        background: var(--primary);
+        color: #041008;
+        font-size: 0.68rem;
+        font-weight: 700;
+        padding: 0.1rem 0.5rem;
+        border-radius: 999px;
+      }
+
+      /* Code blocks */
+      .code-card pre {
+        margin: 0.6rem 0 0;
+        overflow-x: auto;
+        background: #060a10;
+        color: #c8f8e7;
+        border-radius: var(--radius-md);
+        padding: 1rem 1.1rem;
+        font-family: "Roboto Mono", monospace;
+        font-size: 0.8rem;
+        line-height: 1.7;
+        border: 1px solid rgba(0,200,150,0.12);
+      }
+
+      body.light-mode .code-card pre {
+        background: #f1f5f9;
+        color: #0f172a;
+        border-color: rgba(0,0,0,0.08);
+      }
+
+      /* Team cards */
+      .team {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 0.8rem;
+        margin-top: 0.6rem;
+      }
+
+      .person {
+        border: 1px solid var(--glass-border);
+        border-radius: var(--radius-md);
+        padding: 1rem;
+        background: var(--glass-bg);
+        text-align: center;
+        transition: transform var(--transition);
+      }
+
+      .person:hover { transform: translateY(-3px); }
+
+      .person-avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--primary), var(--info));
+        display: grid;
+        place-items: center;
+        margin: 0 auto 0.6rem;
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #041008;
+      }
+
+      .person strong { display: block; font-size: 0.9rem; }
+      .person p { margin: 0.2rem 0 0; font-size: 0.78rem; color: var(--text-muted); }
+
+      .refs li {
+        margin-bottom: 0.5rem;
+        font-size: 0.88rem;
+        color: var(--text-muted);
+        padding-left: 0.3rem;
+        border-left: 2px solid var(--glass-border);
+      }
+
+      /* Complexity badges */
+      .complexity-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-border);
+        border-radius: 999px;
+        padding: 0.3rem 0.8rem;
+        font-family: "Roboto Mono", monospace;
+        font-size: 0.82rem;
+        color: var(--primary);
+        margin: 0.3rem 0.3rem 0 0;
+      }
+
+      @media (max-width: 900px) {
+        .timeline { grid-template-columns: 1fr; }
+        .team { grid-template-columns: repeat(2, 1fr); }
+      }
+
+      @media (max-width: 500px) {
+        .team { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body data-page="about">
+    <header class="top-nav">
+      <div class="container nav-shell">
+        <a class="brand" href="index.html"><i class="fa-solid fa-traffic-light"></i> SignalIQ — Smart Traffic Optimizer</a>
+        <nav class="nav-links">
+          <a href="index.html">Dashboard</a>
+          <a href="analytics.html">Analytics</a>
+          <a class="active" href="about.html">About</a>
+        </nav>
+        <div class="nav-tools">
+          <div class="tool-pill" id="live-clock">00:00:00</div>
+          <button id="theme-toggle" class="icon-btn" type="button"></button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container about-grid">
+      <section class="about-card card">
+        <h1 class="section-title">Algorithm Architecture</h1>
+        <p class="section-sub">SignalIQ combines fast greedy control with DP-based round planning to reduce total waiting time under dynamic arrivals.</p>
+
+        <div class="timeline">
+          <div class="step" data-step="Step 1"><strong>Sense</strong><p>Read weighted queues from all 12 roads each cycle.</p></div>
+          <div class="step" data-step="Step 2"><strong>Rank</strong><p>Sort roads descending by weighted vehicle count — the greedy choice.</p></div>
+          <div class="step" data-step="Step 3"><strong>Assign</strong><p>Compute green time with bounded formula: max(10, min(45, vehicles × 0.65)).</p></div>
+          <div class="step" data-step="Step 4"><strong>Update</strong><p>Apply dynamic vehicle arrivals and recalculate priorities for next cycle.</p></div>
+          <div class="step" data-step="Step 5"><strong>Optimize</strong><p>DP bitmask planner computes optimal full-round ordering for analysis.</p></div>
+        </div>
+      </section>
+
+      <section class="about-card card code-card">
+        <h2>Greedy Pseudocode</h2>
+<pre><code>const MIN_GREEN = 10;
+const MAX_GREEN = 45;
+const FACTOR = 0.65;
+
+function greedySchedule(roads) {
+  return [...roads].sort((a, b) => b.weightedVehicles - a.weightedVehicles);
+}
+
+function assignGreenTime(vehicles) {
+  return Math.max(MIN_GREEN, Math.min(MAX_GREEN, Math.round(vehicles * FACTOR)));
+}
+</code></pre>
+      </section>
+
+      <section class="about-card card code-card">
+        <h2>Dynamic Programming Pseudocode</h2>
+<pre><code>// Bitmask DP: min total weighted wait
+// dp[mask] = best cost after serving mask
+for mask in 0..(1&lt;&lt;n)-1:
+  waitBefore = sumTimes(mask)
+  for each road i not in mask:
+    nextMask = mask | (1&lt;&lt;i)
+    dp[nextMask] = min(dp[nextMask], dp[mask] + weight[i] * waitBefore)
+</code></pre>
+      </section>
+
+      <section class="about-card card">
+        <h2>Algorithm Complexity</h2>
+        <p style="color:var(--text-muted);margin-bottom:0.8rem;">
+          Both algorithms are designed to run efficiently in real-time within the browser.
+        </p>
+        <span class="complexity-badge"><i class="fa-solid fa-bolt"></i> Greedy: O(n log n) per cycle</span>
+        <span class="complexity-badge"><i class="fa-solid fa-microchip"></i> DP Round Planner: O(n · 2ⁿ)</span>
+        <span class="complexity-badge"><i class="fa-solid fa-road"></i> n = 12 roads</span>
+      </section>
+
+      <section class="about-card card">
+        <h2>Emergency Preemption Logic</h2>
+        <p>Current cycle interruption → 2s all-red safety phase → 20s emergency green corridor → resume previously interrupted cycle.</p>
+      </section>
+
+      <section class="about-card card">
+        <h2>Team</h2>
+        <div class="team">
+          <div class="person">
+            <div class="person-avatar">A</div>
+            <strong>Adarsh</strong>
+            <p>Algorithm Engineering</p>
+          </div>
+          <div class="person">
+            <div class="person-avatar" style="background:linear-gradient(135deg,#3a86ff,#8b5cf6)">M</div>
+            <strong>Member 2</strong>
+            <p>UI/UX & Visualization</p>
+          </div>
+          <div class="person">
+            <div class="person-avatar" style="background:linear-gradient(135deg,#ffb830,#ef4444)">M</div>
+            <strong>Member 3</strong>
+            <p>Simulation & Testing</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-card card refs">
+        <h2>References</h2>
+        <ul>
+          <li>FHWA Adaptive Signal Control Technology (ASCT) overview.</li>
+          <li>Traffic signal preemption practices for emergency vehicles.</li>
+          <li>Scheduling optimization literature on weighted completion time minimization.</li>
+          <li>Chart.js documentation for real-time visualization patterns.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>SignalIQ methodology and project notes</footer>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

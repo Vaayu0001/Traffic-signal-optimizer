@@ -1,0 +1,186 @@
+.analytics-layout {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.summary-card {
+  padding: 0.9rem;
+}
+
+.summary-card span {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.summary-card strong {
+  display: block;
+  margin-top: 0.24rem;
+  font-size: 1rem;
+}
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.chart-card {
+  padding: 1rem;
+  min-height: 320px;
+}
+
+.chart-card h3 {
+  margin-top: 0;
+  margin-bottom: 0.8rem;
+}
+
+.chart-wrap {
+  position: relative;
+  height: 240px;
+}
+
+.heatmap-card {
+  padding: 1rem;
+}
+
+#traffic-heatmap {
+  display: grid;
+  gap: 0.15rem;
+  overflow-x: auto;
+}
+
+.heat-row {
+  display: grid;
+  grid-template-columns: 160px repeat(24, 18px);
+  align-items: center;
+  gap: 0.14rem;
+}
+
+.heat-row.head {
+  position: sticky;
+  top: 0;
+  background: var(--card-bg);
+}
+
+.road-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.heat-hour {
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.heat-cell {
+  height: 16px;
+  border-radius: 3px;
+}
+
+.history-card {
+  padding: 1rem;
+}
+
+.history-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.8rem;
+}
+
+.history-table th,
+.history-table td {
+  border-bottom: 1px solid var(--border);
+  padding: 0.5rem 0.3rem;
+  font-size: 0.82rem;
+  text-align: left;
+}
+
+@media (max-width: 1200px) {
+  .summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chart-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Chart cards more polished */
+.chart-card {
+  padding: 1.2rem;
+  transition: transform var(--transition);
+}
+.chart-card:hover { transform: translateY(-2px); }
+.chart-card h3 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+/* Bigger heatmap cells */
+.heat-cell {
+  height: 22px;
+  border-radius: 4px;
+  transition: opacity 0.2s;
+  cursor: help;
+}
+.heat-cell:hover { opacity: 0.75; }
+
+/* Heatmap row spacing */
+.heat-row { gap: 0.18rem; margin-bottom: 0.18rem; }
+
+/* Summary cards */
+.summary-card {
+  padding: 1rem 1.1rem;
+  position: relative;
+  overflow: hidden;
+}
+.summary-card span {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+.summary-card strong {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 1.05rem;
+  color: var(--text-primary);
+}
+
+/* History table */
+.history-table th {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+.history-table tr:hover td {
+  background: var(--glass-bg);
+}
+
+/* Export button */
+.history-head .btn { font-size: 0.82rem; }
